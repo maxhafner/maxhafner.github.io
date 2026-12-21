@@ -1,0 +1,188 @@
+:root {
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --line: #e3e3e3;
+  --link: #1a5fb4; /* blue */
+  --bg: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+}
+
+h1, h2, h3, .sub, .meta, .tech, .links, footer {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 48px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 1.1rem; margin: 28px 0 2px; }
+
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+.links { margin: 12px 0 0; font-size: 0.95rem; }
+header { margin-bottom: 28px; }
+.links span { color: var(--muted); margin: 0 6px; }
+.meta { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.tech { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+p { margin: 0 0 10px; }
+ul { margin: 0 0 6px; padding-left: 1.2em; }
+li { margin-bottom: 4px; }
+
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid currentColor; }
+a:hover { border-bottom-width: 2px; }
+
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; }
+
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  main { padding-top: 36px; }
+  h1 { font-size: 1.7rem; }
+}
+
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
+figure { margin: 0; }
+figure img { width: 100%; height: 220px; object-fit: cover; border-radius: 4px; display: block; }
+figcaption {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.4;
+}
+@media (max-width: 520px) {
+  .figs { grid-template-columns: 1fr; }
+  figure img { height: 240px; }
+}
+
+/* ---- v3: home page cards and project pages ---- */
+main { max-width: 760px; }
+.hello h1 { font-size: 2.4rem; margin-bottom: 12px; }
+.lead { font-size: 1.15rem; margin: 0 0 4px; }
+.back { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 0.9rem; margin: 0 0 24px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 16px; }
+a.card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; color: var(--text); display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+a.card:hover { border-bottom-width: 1px; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.card-pic { position: relative; height: 190px; background: #f2f2f2; }
+.card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img.contain { object-fit: contain; background: #ffffff; padding: 6px; }
+.card-img.tile { display: flex; align-items: center; justify-content: center; font-size: 5rem; color: var(--link); background: linear-gradient(135deg, #eef3fb, #ececec); }
+.card-label {
+  position: absolute; left: 10px; bottom: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem; font-weight: 600; color: #ffffff;
+  background: rgba(0,0,0,.62); padding: 4px 10px; border-radius: 4px;
+}
+.card-text { padding: 12px 14px 14px; font-size: 0.98rem; line-height: 1.45; }
+.card-text p { margin: 0 0 6px; }
+.card-when { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 0.8rem; color: var(--muted); }
+ul.small li { margin-bottom: 8px; }
+
+.figs { margin: 8px 0 20px; }
+.figs.wide { grid-template-columns: 1fr; }
+.figs.wide figure img { height: auto; object-fit: contain; background: #ffffff; border: 1px solid var(--line); }
+figure img { height: 260px; }
+
+@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }
+  .hello h1 { font-size: 2rem; }
+}
+
+/* Simple layout (21 Dec): one project after another, picture under each */
+h2.section { margin-top: 40px; }
+.item { margin: 28px 0 40px; }
+.item h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.item h2 a { color: var(--text); text-decoration: none; }
+.item h2 a:hover { color: var(--link); text-decoration: underline; }
+.item-when { color: var(--muted); font-size: .9rem; font-weight: normal; margin-left: 6px; }
+.item p { margin: 0 0 12px; }
+.item-pic { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #f4f4f4; }
+.item-img { display: block; width: 100%; height: 340px; object-fit: cover; }
+.item-img.contain { object-fit: contain; background: #ffffff; }
+.item-img.tile { display: flex; align-items: center; justify-content: center; height: 220px; font-size: 5rem; color: var(--link); background: linear-gradient(135deg, #eef3fb, #f4f4f4); }
+@media (max-width: 600px) { .item-img { height: 220px; } }
+.item-when { white-space: nowrap; }
+@media (max-width: 600px) { .item-when { display: block; margin: 2px 0 0; } }
+
+/* Layout from Max's sketch (21 Dec): list of projects, then a moving strip of captioned pictures */
+ul.things { list-style: none; padding: 0; margin: 28px 0 36px; }
+ul.things li { position: relative; padding-left: 26px; margin: 0 0 14px; line-height: 1.5; }
+ul.things li::before { content: "▸"; position: absolute; left: 2px; top: 0; color: var(--link); }
+ul.things li a { font-weight: bold; }
+
+.strip { overflow: hidden; margin: 8px 0 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.track { display: flex; gap: 16px; width: max-content; animation: strip-move 70s linear infinite; }
+.track .copy { display: contents; }
+.strip:hover .track, .strip:focus-within .track { animation-play-state: paused; }
+@keyframes strip-move { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+
+.shot { flex: 0 0 auto; width: 300px; display: block; border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; background: #ffffff; color: var(--text); text-decoration: none; }
+a.shot:hover { border-color: var(--link); }
+a.shot:hover .shot-cap { color: var(--link); }
+.shot-img { display: block; width: 100%; height: 190px; object-fit: cover; background: #f4f4f4; }
+.shot-img.contain { object-fit: contain; background: #ffffff; }
+.shot-cap { display: block; padding: 8px 12px; font-size: .95rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .track .copy { display: none; }
+  .strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 600px) { .shot { width: 240px; } .shot-img { height: 150px; } }
+
+/* List items as rectangles with a small picture in place of the bullet (21 Dec) */
+ul.things li { padding-left: 0; margin: 0 0 10px; }
+ul.things li::before { content: none; }
+a.thing { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--line);
+  border-radius: 6px; color: var(--text); text-decoration: none; background: #ffffff; }
+a.thing:hover { border-color: var(--link); }
+a.thing:hover strong { color: var(--link); }
+.thumb { flex: 0 0 auto; width: 84px; height: 60px; border-radius: 4px; object-fit: cover; background: #f4f4f4; display: block; }
+.thumb.contain { object-fit: contain; background: #ffffff; border: 1px solid var(--line); }
+.thumb.tile { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--link); }
+.thing-text { display: flex; flex-direction: column; line-height: 1.4; }
+.thing-text strong { font-weight: bold; }
+.thing-text span { color: var(--muted); font-size: .95rem; }
+@media (max-width: 600px) { .thumb { width: 64px; height: 48px; } }
+ul.things li a.thing { font-weight: normal; }
+.strip { -webkit-mask-image: none; mask-image: none; }
+
+/* Strip moves by scrolling (strip.js), so visitors can also scroll it by hand */
+.track { animation: none; }
+.strip { overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.strip::-webkit-scrollbar { display: none; }
+.strip.dragging { cursor: grabbing; }
+.strip.dragging a { pointer-events: none; }
+.shot img { -webkit-user-drag: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .track .copy { display: contents; } }
+
+/* Square corners everywhere on the home page */
+a.thing, .thumb, .shot, .shot-img { border-radius: 0; }
+
+/* Three copies of the pictures for the endless strip */
+.track .set { display: contents; }

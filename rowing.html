@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowing Conditions: is it a good time to row? · Max Hafner</title>
+<meta name="description" content="A page that rates whether conditions on the Chicago River are good for rowing, from live weather and water data.">
+<link rel="stylesheet" href="style.css?v=29acd014">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← All projects</a></p>
+<header>
+  <h1>Rowing Conditions: is it a good time to row?</h1>
+  <p class="sub">Personal project · December 2026</p>
+</header>
+<div class="figs wide">
+  <figure><img src="rowing-screenshot.jpg" alt="The page on 21 December 2026: light wind, but the water is 45 °F, so the rating is row with care." loading="lazy"><figcaption>The page on 21 December 2026: light wind, but the water is 45 °F, so the rating is row with care.</figcaption></figure>
+</div>
+<p>UChicago Crew rows on the Chicago River from Eleanor Boathouse. This page puts the conditions that matter for rowing in one place: wind and gusts, air temperature, water temperature, fog, storms and daylight. It rates the current hour and each of the next 24 hours as good, row with care, or stay off the water.</p>
+<p>The page loads current observations, the hourly forecast and weather alerts from the National Weather Service, and the water temperature from a USGS gauge near the boathouse. A GitHub Actions job saves the last 7 days every 3 hours for the trend charts, and as a backup when a live request fails. The rating rules are my own simple rules, not the team&#x27;s.</p>
+
+<p class="tech">JavaScript, HTML, CSS, Python, GitHub Actions</p>
+<p class="tech"><a href="rowing/index.html">Open Rowing Conditions</a></p>
+
+<footer>
+  <p><a href="index.html">Max Hafner</a> <span aria-hidden="true">·</span> <a href="mailto:maxhafner@uchicago.edu">maxhafner@uchicago.edu</a> <span aria-hidden="true">·</span> <a href="Max_Hafner_CV.pdf">CV</a></p>
+  <p>Last updated December 2026</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Referendum Forecast Model · Max Hafner</title>
+<meta name="description" content="A model that forecasts the results of Swiss elections, based on historical data going back to 1848.">
+<link rel="stylesheet" href="style.css?v=5d25a420">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← All projects</a></p>
+<header>
+  <h1>Swiss Referendum Forecast Model</h1>
+  <p class="sub">Personal Project · November 2026</p>
+</header>
+<div class="figs wide">
+  <figure><img src="swiss-votes-chart.svg" alt="Final poll against actual result for 96 federal votes since 2015. Points below the dashed line did worse than their poll." loading="lazy"><figcaption>Final poll against actual result for 96 federal votes since 2015. Points below the dashed line did worse than their poll.</figcaption></figure>
+</div>
+<p>I built a model that takes in all the available polls and how close they are to the vote. Then it looks at how far polls missed in past votes of the same type, since popular initiatives usually lose support before vote day, and corrects the polls by that amount. It uses the size of those past misses to give a chance that the vote passes, and a separate part predicts the result in each canton. I used the model to compare its odds to the market odds on Polymarket and to see whether there was an exploitable difference.</p>
+<h2>Results</h2>
+<ul>
+  <li>Since 2015, 44 of 48 popular initiatives finished below their final poll.</li>
+  <li>On the last 10 Swiss votes listed on Polymarket, the model scored a Brier score of 0.049, against 0.059 for the market price at the same time. With only 10 votes, this difference is not statistically conclusive.</li>
+  <li>Averaging two canton methods cut the canton error from 4.7 to 3.5 percentage points.</li>
+</ul>
+<p class="tech">Python, pandas</p>
+
+
+</main>
+</body>
+</html>
