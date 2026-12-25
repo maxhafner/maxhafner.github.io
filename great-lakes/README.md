@@ -11,7 +11,10 @@ A small website that shows the ice cover of each Great Lake:
 NOAA's data server now answers browsers with a bot check, so the page cannot
 load the data directly. Instead, `update_data.py` downloads the data and saves
 it as `data.json`, and the page reads that file. On GitHub Pages, the workflow
-`.github/workflows/update-ice-data.yml` runs the script once a day.
+`.github/workflows/update-ice-data.yml` runs the script twice a day.
+
+If NOAA's server does not answer, the script keeps the saved data. The job only
+fails once that data is more than 4 days old.
 
 To update the data by hand:
 
